@@ -102,4 +102,32 @@ class AdbService {
       return null;
     }
   }
+
+  Future<List<Map<String, String>>> getMdnsServices() async {
+    try {
+      final results = await _shell.run('adb mdns services');
+      final stdout = results.first.stdout;
+      final lines = stdout.split('\n');
+
+      final List<Map<String, String>> services = [];
+      for (final line in lines) {
+        final trimmed = line.trim();
+        if (trimmed.isEmpty || trimmed.startsWith('List of')) continue;
+
+        // Example: adb-BL5G6DH23GB030564   _adb._tcp       192.168.1.4:5555
+        final parts = trimmed.split(RegExp(r'\s+'));
+        if (parts.length >= 3) {
+          services.add({
+            'name': parts[0],
+            'type': parts[1],
+            'address': parts[2],
+          });
+        }
+      }
+      return services;
+    } catch (e) {
+      print('Error getting mDNS services: $e');
+      return [];
+    }
+  }
 }

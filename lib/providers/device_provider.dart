@@ -62,4 +62,8 @@ class DeviceNotifier extends StateNotifier<List<AdbDevice>> {
     await _adbService.disconnect(address);
     await refreshDevices();
   }
+
+  Future<List<Map<String, String>>> scanNetwork() async {
+    return await _adbService.getMdnsServices();
+  }
 }

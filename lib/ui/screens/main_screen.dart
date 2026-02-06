@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../providers/device_provider.dart';
 import '../widgets/device_card.dart';
+import '../widgets/scanner_view.dart';
 import '../dialogs/connect_dialog.dart';
 
 class MainScreen extends ConsumerWidget {
@@ -52,13 +53,42 @@ class MainScreen extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    IconButton(
-                      onPressed: () => notifier.refreshDevices(),
-                      icon: const Icon(Icons.refresh, color: Colors.white70),
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.white.withOpacity(0.1),
-                        padding: const EdgeInsets.all(12),
-                      ),
+                    Row(
+                      children: [
+                        TextButton.icon(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => const ScannerView(),
+                            );
+                          },
+                          icon: const Icon(Icons.search, size: 20),
+                          label: const Text('Scan Network'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white70,
+                            backgroundColor: Colors.white.withOpacity(0.05),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: () => notifier.refreshDevices(),
+                          icon: const Icon(
+                            Icons.refresh,
+                            color: Colors.white70,
+                          ),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white.withOpacity(0.1),
+                            padding: const EdgeInsets.all(12),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
