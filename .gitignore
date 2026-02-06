@@ -1,0 +1,217 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Visual Studio Code related
+.vscode/
+*.code-workspace
+.history/
+
+# Flutter/Dart related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Android related
+**/android/app/src/main/res/generated/
+**/android/gen/
+**/android/out/
+**/android/local.properties
+**/android/flutter_assistant_permission.xml
+.gradle/
+build/
+
+# iOS related
+**/ios/DerivedData/
+**/ios/Pods/
+**/ios/Runner/GeneratedPluginRegistrant.h
+**/ios/Runner/GeneratedPluginRegistrant.m
+**/ios/.generated/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/ServiceDefinitions.json
+*.moved-aside
+pod_helper.rb
+
+# Web related
+build/web/
+
+# Symbols and Secrets
+**/ios/Runner/xcuserdata/
+**/ios/Flutter/ephemeral/
+.env*
+
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.fvm/
+.flutter-plugins
+.flutter-plugins-dependencies
+Generated.xcconfig
+.gradle/
+
+# Android
+android/**/gradle-wrapper.jar
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/**/local.properties
+android/key.properties
+android/key.jks
+android/**/*.iml
+android/**/build/
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# iOS
+ios/**/*.mode1v3
+ios/**/*.mode2v3
+ios/**/*.moved-aside
+ios/**/*.pbxuser
+ios/**/*.perspectivev3
+ios/**/*sync/
+ios/**/.sconsign.dblite
+ios/**/.tags*
+ios/**/.vagrant/
+ios/**/DerivedData/
+ios/**/Icon?
+ios/**/Pods/
+ios/Flutter/App.framework/
+ios/Flutter/Flutter.framework/
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Flutter/flutter_assets/
+ios/Flutter/flutter_export_environment.sh
+ios/ServiceDefinitions.json
+ios/Runner/GeneratedPluginRegistrant.*
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Packages
+.packages
+pubspec.lock
+.pub-cache/
+
+# Temp files
+*.log
+*.tmp
+*.temp
+
+# Web
+.webpack/
+
+# Firebase
+.google/
+firebase-debug.log
+firestore.indexes.json
+firestore.rules
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Personal
+.secrets/
+credentials.json
+
+# Test outputs
+test/**/output/
+
+# Platform-specific build outputs
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+macos/flutter/ephemeral/
+
+# Symbolication
+symbols/
+
+# Miscellaneous
+*.jar
+*.class
+*.so
+*.dll
+*.exe
+*.pyc
+*.pyo
+*.pyd
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Profile data
+*.profraw
+*.gcda
+*.gcno
+
+# Project files
+*.project
+*.classpath
+*.settings/
+*.sublime-workspace
