@@ -1,0 +1,105 @@
+import 'package:process_run/shell.dart';
+import '../models/adb_device.dart';
+
+class AdbService {
+  final Shell _shell = Shell();
+
+  Future<List<AdbDevice>> getDevices() async {
+    try {
+      final results = await _shell.run('adb devices');
+      final lines = results.first.stdout.split('\n');
+
+      final List<AdbDevice> devices = [];
+      for (var i = 1; i < lines.length; i++) {
+        final line = lines[i].trim();
+        if (line.isNotEmpty) {
+          final device = AdbDevice.fromAdbLine(line);
+          devices.add(await _enrichDeviceDetails(device));
+        }
+      }
+      return devices;
+    } catch (e) {
+      print('Error getting devices: $e');
+      return [];
+    }
+  }
+
+  Future<AdbDevice> _enrichDeviceDetails(AdbDevice device) async {
+    if (device.status != DeviceStatus.connected) return device;
+
+    try {
+      final results = await _shell.run('''
+        adb -s ${device.serial} shell getprop ro.product.model
+        adb -s ${device.serial} shell getprop ro.product.manufacturer
+        adb -s ${device.serial} shell getprop ro.build.version.release
+      ''');
+
+      final model = results[0].stdout.trim();
+      final manufacturer = results[1].stdout.trim();
+      final version = results[2].stdout.trim();
+
+      return device.copyWith(
+        model: model,
+        manufacturer: manufacturer,
+        androidVersion: version,
+      );
+    } catch (e) {
+      print('Error enriching device ${device.serial}: $e');
+      return device;
+    }
+  }
+
+  Future<bool> enableTcpIp(String serial, {int port = 5555}) async {
+    try {
+      await _shell.run('adb -s $serial tcpip $port');
+      return true;
+    } catch (e) {
+      print('Error enabling TCP/IP: $e');
+      return false;
+    }
+  }
+
+  Future<bool> connect(String address) async {
+    try {
+      final results = await _shell.run('adb connect $address');
+      return results.first.stdout.contains('connected');
+    } catch (e) {
+      print('Error connecting: $e');
+      return false;
+    }
+  }
+
+  Future<bool> pair(String address, String code) async {
+    try {
+      final results = await _shell.run('adb pair $address $code');
+      return results.first.stdout.contains('Successfully paired');
+    } catch (e) {
+      print('Error pairing: $e');
+      return false;
+    }
+  }
+
+  Future<bool> disconnect(String address) async {
+    try {
+      await _shell.run('adb disconnect $address');
+      return true;
+    } catch (e) {
+      print('Error disconnecting: $e');
+      return false;
+    }
+  }
+
+  Future<String?> getDeviceIp(String serial) async {
+    try {
+      final results = await _shell.run(
+        'adb -s $serial shell ip addr show wlan0',
+      );
+      final stdout = results.first.stdout;
+      final match = RegExp(r'inet (\d+\.\d+\.\d+\.\d+)').firstMatch(stdout);
+      return match?.group(1);
+    } catch (e) {
+      print('Error getting IP: $e');
+      return null;
+    }
+  }
+}
