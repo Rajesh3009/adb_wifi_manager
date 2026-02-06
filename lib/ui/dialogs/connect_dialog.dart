@@ -199,9 +199,8 @@ class _ConnectDialogState extends ConsumerState<ConnectDialog>
           const SizedBox(height: 16),
           TextButton.icon(
             onPressed: () {
-              showModalBottomSheet(
+              showDialog(
                 context: context,
-                backgroundColor: Colors.transparent,
                 builder: (context) => const QrPairingView(),
               );
             },
