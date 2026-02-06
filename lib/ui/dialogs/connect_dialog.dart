@@ -47,6 +47,8 @@ class _ConnectDialogState extends ConsumerState<ConnectDialog>
     }
 
     setState(() => _isConnecting = false);
+    if (!mounted) return;
+
     if (success) {
       Navigator.of(context).pop();
     } else {
@@ -67,7 +69,7 @@ class _ConnectDialogState extends ConsumerState<ConnectDialog>
         decoration: BoxDecoration(
           color: const Color(0xFF1E1E1E),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -226,7 +228,7 @@ class _ConnectDialogState extends ConsumerState<ConnectDialog>
         hintText: hint,
         prefixIcon: Icon(icon, size: 20, color: Colors.white38),
         filled: true,
-        fillColor: Colors.white.withOpacity(0.05),
+        fillColor: Colors.white.withValues(alpha: 0.05),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,

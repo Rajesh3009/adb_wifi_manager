@@ -61,7 +61,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
         decoration: BoxDecoration(
           color: const Color(0xFF1E1E1E),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         ),
         child: Column(
           children: [
@@ -113,7 +113,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                           Icon(
                             Icons.search,
                             size: 48,
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                           ),
                           const SizedBox(height: 16),
                           Text(
@@ -138,10 +138,10 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.05),
+                            color: Colors.white.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
                           child: Column(
@@ -150,7 +150,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                                 leading: CircleAvatar(
                                   backgroundColor:
                                       (isLegacy ? Colors.orange : Colors.blue)
-                                          .withOpacity(0.1),
+                                          .withValues(alpha: 0.1),
                                   child: Icon(
                                     isLegacy ? Icons.history : Icons.security,
                                     color: isLegacy
@@ -200,8 +200,8 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                                                   vertical: 10,
                                                 ),
                                             filled: true,
-                                            fillColor: Colors.white.withOpacity(
-                                              0.03,
+                                            fillColor: Colors.white.withValues(
+                                              alpha: 0.03,
                                             ),
                                             border: OutlineInputBorder(
                                               borderRadius:
@@ -288,13 +288,15 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF6C63FF).withOpacity(0.15),
+        backgroundColor: const Color(0xFF6C63FF).withValues(alpha: 0.15),
         foregroundColor: const Color(0xFF6C63FF),
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: const Color(0xFF6C63FF).withOpacity(0.3)),
+          side: BorderSide(
+            color: const Color(0xFF6C63FF).withValues(alpha: 0.3),
+          ),
         ),
       ),
       child: isLoading

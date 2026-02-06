@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:process_run/shell.dart';
 import '../models/adb_device.dart';
 
@@ -19,7 +20,7 @@ class AdbService {
       }
       return devices;
     } catch (e) {
-      print('Error getting devices: $e');
+      debugPrint('Error getting devices: $e');
       return [];
     }
   }
@@ -46,7 +47,7 @@ class AdbService {
         androidVersion: version,
       );
     } catch (e) {
-      print('Error enriching device ${device.serial}: $e');
+      debugPrint('Error enriching device ${device.serial}: $e');
       return device;
     }
   }
@@ -56,7 +57,7 @@ class AdbService {
       await Shell().run('adb -s $serial tcpip $port').timeout(_timeout);
       return true;
     } catch (e) {
-      print('Error enabling TCP/IP: $e');
+      debugPrint('Error enabling TCP/IP: $e');
       return false;
     }
   }
@@ -68,7 +69,7 @@ class AdbService {
           .timeout(_timeout);
       return results.first.stdout.contains('connected');
     } catch (e) {
-      print('Error connecting: $e');
+      debugPrint('Error connecting: $e');
       return false;
     }
   }
@@ -80,7 +81,7 @@ class AdbService {
           .timeout(_timeout);
       return results.first.stdout.contains('Successfully paired');
     } catch (e) {
-      print('Error pairing: $e');
+      debugPrint('Error pairing: $e');
       return false;
     }
   }
@@ -90,7 +91,7 @@ class AdbService {
       await Shell().run('adb disconnect $address').timeout(_timeout);
       return true;
     } catch (e) {
-      print('Error disconnecting: $e');
+      debugPrint('Error disconnecting: $e');
       return false;
     }
   }
@@ -104,7 +105,7 @@ class AdbService {
       final match = RegExp(r'inet (\d+\.\d+\.\d+\.\d+)').firstMatch(stdout);
       return match?.group(1);
     } catch (e) {
-      print('Error getting IP: $e');
+      debugPrint('Error getting IP: $e');
       return null;
     }
   }
@@ -132,7 +133,7 @@ class AdbService {
       }
       return services;
     } catch (e) {
-      print('Error getting mDNS services: $e');
+      debugPrint('Error getting mDNS services: $e');
       return [];
     }
   }

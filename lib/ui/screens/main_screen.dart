@@ -66,7 +66,9 @@ class MainScreen extends ConsumerWidget {
                           label: const Text('Scan Network'),
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white70,
-                            backgroundColor: Colors.white.withOpacity(0.05),
+                            backgroundColor: Colors.white.withValues(
+                              alpha: 0.05,
+                            ),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
                               vertical: 12,
@@ -84,7 +86,9 @@ class MainScreen extends ConsumerWidget {
                             color: Colors.white70,
                           ),
                           style: IconButton.styleFrom(
-                            backgroundColor: Colors.white.withOpacity(0.1),
+                            backgroundColor: Colors.white.withValues(
+                              alpha: 0.1,
+                            ),
                             padding: const EdgeInsets.all(12),
                           ),
                         ),
@@ -102,7 +106,7 @@ class MainScreen extends ConsumerWidget {
                             Icon(
                               Icons.devices_other,
                               size: 64,
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                             ),
                             const SizedBox(height: 16),
                             Text(
