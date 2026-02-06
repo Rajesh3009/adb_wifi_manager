@@ -11,9 +11,11 @@ class TrayController with TrayListener, WindowListener {
   Future<void> init() async {
     await trayManager.setIcon(
       Platform.isWindows
-          ? 'windows/runner/resources/app_icon.ico'
+          ? 'assets/images/app_icon.ico'
           : 'assets/images/app_icon.png',
     );
+
+    await trayManager.setToolTip('ADB WiFi Manager');
 
     final List<MenuItem> items = [
       MenuItem(key: 'show_window', label: 'Show'),

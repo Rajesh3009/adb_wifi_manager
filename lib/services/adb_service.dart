@@ -2,11 +2,11 @@ import 'package:process_run/shell.dart';
 import '../models/adb_device.dart';
 
 class AdbService {
-  final Shell _shell = Shell();
+  static const Duration _timeout = Duration(seconds: 10);
 
   Future<List<AdbDevice>> getDevices() async {
     try {
-      final results = await _shell.run('adb devices');
+      final results = await Shell().run('adb devices').timeout(_timeout);
       final lines = results.first.stdout.split('\n');
 
       final List<AdbDevice> devices = [];
@@ -28,11 +28,13 @@ class AdbService {
     if (device.status != DeviceStatus.connected) return device;
 
     try {
-      final results = await _shell.run('''
+      final results = await Shell()
+          .run('''
         adb -s ${device.serial} shell getprop ro.product.model
         adb -s ${device.serial} shell getprop ro.product.manufacturer
         adb -s ${device.serial} shell getprop ro.build.version.release
-      ''');
+      ''')
+          .timeout(_timeout);
 
       final model = results[0].stdout.trim();
       final manufacturer = results[1].stdout.trim();
@@ -51,7 +53,7 @@ class AdbService {
 
   Future<bool> enableTcpIp(String serial, {int port = 5555}) async {
     try {
-      await _shell.run('adb -s $serial tcpip $port');
+      await Shell().run('adb -s $serial tcpip $port').timeout(_timeout);
       return true;
     } catch (e) {
       print('Error enabling TCP/IP: $e');
@@ -61,7 +63,9 @@ class AdbService {
 
   Future<bool> connect(String address) async {
     try {
-      final results = await _shell.run('adb connect $address');
+      final results = await Shell()
+          .run('adb connect $address')
+          .timeout(_timeout);
       return results.first.stdout.contains('connected');
     } catch (e) {
       print('Error connecting: $e');
@@ -71,7 +75,9 @@ class AdbService {
 
   Future<bool> pair(String address, String code) async {
     try {
-      final results = await _shell.run('adb pair $address $code');
+      final results = await Shell()
+          .run('adb pair $address $code')
+          .timeout(_timeout);
       return results.first.stdout.contains('Successfully paired');
     } catch (e) {
       print('Error pairing: $e');
@@ -81,7 +87,7 @@ class AdbService {
 
   Future<bool> disconnect(String address) async {
     try {
-      await _shell.run('adb disconnect $address');
+      await Shell().run('adb disconnect $address').timeout(_timeout);
       return true;
     } catch (e) {
       print('Error disconnecting: $e');
@@ -91,9 +97,9 @@ class AdbService {
 
   Future<String?> getDeviceIp(String serial) async {
     try {
-      final results = await _shell.run(
-        'adb -s $serial shell ip addr show wlan0',
-      );
+      final results = await Shell()
+          .run('adb -s $serial shell ip addr show wlan0')
+          .timeout(_timeout);
       final stdout = results.first.stdout;
       final match = RegExp(r'inet (\d+\.\d+\.\d+\.\d+)').firstMatch(stdout);
       return match?.group(1);
@@ -105,7 +111,7 @@ class AdbService {
 
   Future<List<Map<String, String>>> getMdnsServices() async {
     try {
-      final results = await _shell.run('adb mdns services');
+      final results = await Shell().run('adb mdns services').timeout(_timeout);
       final stdout = results.first.stdout;
       final lines = stdout.split('\n');
 

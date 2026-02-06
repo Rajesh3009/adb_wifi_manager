@@ -13,6 +13,7 @@ class ScannerView extends ConsumerStatefulWidget {
 class _ScannerViewState extends ConsumerState<ScannerView> {
   List<Map<String, String>> _services = [];
   bool _isScanning = false;
+  String? _connectingAddress;
   final Map<String, TextEditingController> _controllers = {};
 
   @override
@@ -132,6 +133,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                         final isLegacy = service['type'] == '_adb._tcp';
                         final address = service['address']!;
                         final controller = _controllers[address]!;
+                        final isConnecting = _connectingAddress == address;
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 12),
@@ -184,6 +186,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                                       Expanded(
                                         child: TextField(
                                           controller: controller,
+                                          enabled: !isConnecting,
                                           decoration: InputDecoration(
                                             hintText: 'Pairing Code',
                                             hintStyle: GoogleFonts.outfit(
@@ -214,12 +217,15 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                                       ),
                                       const SizedBox(width: 8),
                                       _buildActionButton(
-                                        onPressed: () => _handleConnect(
-                                          address,
-                                          isLegacy,
-                                          controller.text,
-                                        ),
+                                        onPressed: isConnecting
+                                            ? null
+                                            : () => _handleConnect(
+                                                address,
+                                                isLegacy,
+                                                controller.text,
+                                              ),
                                         label: 'Pair & Connect',
+                                        isLoading: isConnecting,
                                       ),
                                     ],
                                   ),
@@ -236,12 +242,15 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
                                       _buildActionButton(
-                                        onPressed: () => _handleConnect(
-                                          address,
-                                          isLegacy,
-                                          '',
-                                        ),
+                                        onPressed: isConnecting
+                                            ? null
+                                            : () => _handleConnect(
+                                                address,
+                                                isLegacy,
+                                                '',
+                                              ),
                                         label: 'Connect',
+                                        isLoading: isConnecting,
                                       ),
                                     ],
                                   ),
@@ -272,8 +281,9 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
   }
 
   Widget _buildActionButton({
-    required VoidCallback onPressed,
+    required VoidCallback? onPressed,
     required String label,
+    bool isLoading = false,
   }) {
     return ElevatedButton(
       onPressed: onPressed,
@@ -287,10 +297,22 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
           side: BorderSide(color: const Color(0xFF6C63FF).withOpacity(0.3)),
         ),
       ),
-      child: Text(
-        label,
-        style: GoogleFonts.outfit(fontSize: 13, fontWeight: FontWeight.bold),
-      ),
+      child: isLoading
+          ? const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF6C63FF)),
+              ),
+            )
+          : Text(
+              label,
+              style: GoogleFonts.outfit(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
     );
   }
 
@@ -299,27 +321,46 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
     bool isLegacy,
     String code,
   ) async {
-    final notifier = ref.read(deviceListProvider.notifier);
-
-    bool success;
-    if (isLegacy || code.isEmpty) {
-      success = await notifier.connectManual(address);
-    } else {
-      success = await notifier.pairDevice(address, code);
+    if (!isLegacy && code.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter the pairing code')),
+      );
+      return;
     }
 
-    if (mounted) {
-      if (success) {
-        Navigator.pop(context);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Connected to $address')));
+    setState(() {
+      _connectingAddress = address;
+    });
+
+    try {
+      final notifier = ref.read(deviceListProvider.notifier);
+
+      bool success;
+      if (isLegacy) {
+        success = await notifier.connectManual(address);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Failed to connect. Please check details.'),
-          ),
-        );
+        success = await notifier.pairDevice(address, code);
+      }
+
+      if (mounted) {
+        if (success) {
+          Navigator.pop(context);
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Connected to $address')));
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Failed to connect. Please check details.'),
+            ),
+          );
+        }
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _connectingAddress = null;
+        });
       }
     }
   }
